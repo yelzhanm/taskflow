@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff}
+svg text{font-family:Inter,system-ui,sans-serif}
+</style></head><body>
+<svg id="d" xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#db2777"/></marker>
+</defs>
+<rect width="1400" height="980" fill="#ffffff"/>
+<text x="700" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">TaskFlow — Frontend Architecture (React + Redux Toolkit)</text>
+<text x="700" y="72" text-anchor="middle" font-size="15" fill="#64748b">Feature-based structure · Container/Presenter · Global store · Listener middleware for cross-feature communication</text>
+
+<!-- APP LAYER -->
+<rect x="40" y="100" width="1320" height="150" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+<text x="62" y="128" font-size="17" font-weight="700" fill="#3730a3">APP LAYER  (src/app) — composes features, knows about all of them</text>
+<g font-size="14" fill="#1e293b">
+<rect x="70" y="146" width="250" height="84" rx="10" fill="#fff" stroke="#a5b4fc"/><text x="195" y="178" text-anchor="middle" font-weight="700">App.jsx</text><text x="195" y="200" text-anchor="middle" fill="#64748b">Router, start-up</text><text x="195" y="218" text-anchor="middle" fill="#64748b">(restoreSession, settings)</text>
+<rect x="360" y="146" width="250" height="84" rx="10" fill="#fff" stroke="#a5b4fc"/><text x="485" y="178" text-anchor="middle" font-weight="700">store.js</text><text x="485" y="200" text-anchor="middle" fill="#64748b">configureStore:</text><text x="485" y="218" text-anchor="middle" fill="#64748b">combines feature reducers</text>
+<rect x="650" y="146" width="330" height="84" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/><text x="815" y="178" text-anchor="middle" font-weight="700" fill="#9d174d">listeners.js (event bus)</text><text x="815" y="200" text-anchor="middle" fill="#64748b">task changed → notification</text><text x="815" y="218" text-anchor="middle" fill="#64748b">+ refresh dashboard; settings → API</text>
+<rect x="1020" y="146" width="310" height="84" rx="10" fill="#fff" stroke="#a5b4fc"/><text x="1175" y="178" text-anchor="middle" font-weight="700">UserMenu.jsx</text><text x="1175" y="200" text-anchor="middle" fill="#64748b">top bar composition</text><text x="1175" y="218" text-anchor="middle" fill="#64748b">(bell + user)</text>
+</g>
+
+<!-- FEATURES -->
+<rect x="40" y="290" width="1320" height="370" rx="14" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
+<text x="62" y="318" font-size="17" font-weight="700" fill="#065f46">FEATURES LAYER  (src/features) — independent modules, do NOT import each other, public API via index.js</text>
+
+<g font-size="13" fill="#1e293b">
+<!-- feature boxes -->
+<g id="f1">
+<rect x="62" y="336" width="242" height="304" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="183" y="362" text-anchor="middle" font-size="16" font-weight="700">auth</text>
+<text x="183" y="380" text-anchor="middle" fill="#64748b" font-size="12">login · session · profile</text>
+</g>
+<rect x="320" y="336" width="242" height="304" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="441" y="362" text-anchor="middle" font-size="16" font-weight="700">tasks</text>
+<text x="441" y="380" text-anchor="middle" fill="#64748b" font-size="12">projects · tasks CRUD · filters</text>
+<rect x="578" y="336" width="242" height="304" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="699" y="362" text-anchor="middle" font-size="16" font-weight="700">dashboard</text>
+<text x="699" y="380" text-anchor="middle" fill="#64748b" font-size="12">analytics · data visualization</text>
+<rect x="836" y="336" width="242" height="304" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="957" y="362" text-anchor="middle" font-size="16" font-weight="700">notifications</text>
+<text x="957" y="380" text-anchor="middle" fill="#64748b" font-size="12">list · bell counter</text>
+<rect x="1094" y="336" width="242" height="304" rx="12" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="1215" y="362" text-anchor="middle" font-size="16" font-weight="700">settings</text>
+<text x="1215" y="380" text-anchor="middle" fill="#64748b" font-size="12">theme · demo/API options</text>
+</g>
+<g font-size="12.5">
+<!-- inner layers repeated -->
+<g id="inner">
+<rect x="78" y="396" width="210" height="50" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/><text x="183" y="417" text-anchor="middle" font-weight="700" fill="#075985">containers/</text><text x="183" y="434" text-anchor="middle" fill="#0369a1">connect UI ↔ store</text>
+<rect x="78" y="456" width="210" height="50" rx="8" fill="#fef9c3" stroke="#fde047"/><text x="183" y="477" text-anchor="middle" font-weight="700" fill="#854d0e">components/</text><text x="183" y="494" text-anchor="middle" fill="#a16207">presenters: props only</text>
+<rect x="78" y="516" width="210" height="50" rx="8" fill="#ede9fe" stroke="#c4b5fd"/><text x="183" y="537" text-anchor="middle" font-weight="700" fill="#5b21b6">model/</text><text x="183" y="554" text-anchor="middle" fill="#6d28d9">slice · thunks · selectors</text>
+<rect x="78" y="576" width="210" height="50" rx="8" fill="#ffedd5" stroke="#fdba74"/><text x="183" y="597" text-anchor="middle" font-weight="700" fill="#9a3412">api/</text><text x="183" y="614" text-anchor="middle" fill="#c2410c">data access</text>
+</g>
+<use href="#inner" x="258"/><use href="#inner" x="516"/><use href="#inner" x="774"/>
+<g transform="translate(1032,0)">
+<rect x="78" y="396" width="210" height="50" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/><text x="183" y="417" text-anchor="middle" font-weight="700" fill="#075985">containers/</text><text x="183" y="434" text-anchor="middle" fill="#0369a1">connect UI ↔ store</text>
+<rect x="78" y="456" width="210" height="50" rx="8" fill="#fef9c3" stroke="#fde047"/><text x="183" y="477" text-anchor="middle" font-weight="700" fill="#854d0e">components/</text><text x="183" y="494" text-anchor="middle" fill="#a16207">presenters: props only</text>
+<rect x="78" y="516" width="210" height="50" rx="8" fill="#ede9fe" stroke="#c4b5fd"/><text x="183" y="537" text-anchor="middle" font-weight="700" fill="#5b21b6">model/</text><text x="183" y="554" text-anchor="middle" fill="#6d28d9">slice (localStorage)</text>
+<rect x="78" y="576" width="210" height="50" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="183" y="605" text-anchor="middle" fill="#94a3b8">no api/ (client-only)</text>
+</g>
+</g>
+
+<!-- SHARED + CORE -->
+<rect x="40" y="700" width="640" height="150" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="62" y="728" font-size="17" font-weight="700" fill="#854d0e">SHARED LAYER  (src/shared) — reusable, feature-agnostic</text>
+<g font-size="13.5" fill="#1e293b">
+<rect x="62" y="744" width="290" height="90" rx="10" fill="#fff" stroke="#fde047"/><text x="207" y="770" text-anchor="middle" font-weight="700">components/</text><text x="207" y="792" text-anchor="middle" fill="#64748b">Button · Card · Loader</text><text x="207" y="812" text-anchor="middle" fill="#64748b">ErrorMessage · AsyncContent · Layout</text>
+<rect x="372" y="744" width="290" height="90" rx="10" fill="#fff" stroke="#fde047"/><text x="517" y="770" text-anchor="middle" font-weight="700">hooks/</text><text x="517" y="792" text-anchor="middle" fill="#64748b">useLoadOnce · useDebounce</text><text x="517" y="812" text-anchor="middle" fill="#64748b">useDocumentTitle</text>
+</g>
+<rect x="720" y="700" width="640" height="150" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="742" y="728" font-size="17" font-weight="700" fill="#9a3412">CORE LAYER  (src/core/api) — infrastructure</text>
+<g font-size="13.5" fill="#1e293b">
+<rect x="742" y="744" width="290" height="90" rx="10" fill="#fff" stroke="#fdba74"/><text x="887" y="770" text-anchor="middle" font-weight="700">apiClient.js</text><text x="887" y="792" text-anchor="middle" fill="#64748b">async request(), delay,</text><text x="887" y="812" text-anchor="middle" fill="#64748b">simulated errors (mock REST)</text>
+<rect x="1052" y="744" width="290" height="90" rx="10" fill="#fff" stroke="#fdba74"/><text x="1197" y="770" text-anchor="middle" font-weight="700">mockDb.js</text><text x="1197" y="792" text-anchor="middle" fill="#64748b">in-memory data +</text><text x="1197" y="812" text-anchor="middle" fill="#64748b">localStorage persistence</text>
+</g>
+
+<!-- arrows -->
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M360 662 L360 698"/>
+<path d="M1040 662 L1040 698"/>
+<path d="M1032 789 L1050 789"/>
+</g>
+<g stroke="#db2777" stroke-width="2.5" fill="none" stroke-dasharray="7 5" marker-end="url(#ap)">
+<path d="M760 232 C700 262 460 256 441 286"/>
+<path d="M880 232 C920 262 950 262 957 286"/>
+<path d="M790 232 C760 262 705 262 699 286"/>
+</g>
+<g font-size="13" fill="#9d174d" font-weight="600">
+<text x="62" y="274">listens to: addTask / changeTaskStatus / removeTask</text>
+<text x="975" y="274">→ dispatches pushNotification + fetchStats</text>
+</g>
+<g font-size="13" fill="#475569">
+<text x="712" y="276" font-size="0"> </text>
+<text x="372" y="686">features use shared UI & hooks</text>
+<text x="1052" y="686">feature api/ files call apiClient</text>
+</g>
+
+<!-- legend / data flow -->
+<rect x="40" y="880" width="1320" height="76" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="62" y="908" font-size="15" font-weight="700" fill="#0f172a">Unidirectional data flow:</text>
+<text x="62" y="936" font-size="13.2" fill="#334155">User action → Presenter (props callback) → Container → dispatch(thunk) → api/ → apiClient (pending → fulfilled | rejected) → reducer updates slice → selectors → Container re-renders Presenter</text>
+</svg></body></html>
